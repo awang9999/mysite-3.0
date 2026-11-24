@@ -1,6 +1,7 @@
-# Projects — all projects, displayed in order (DESIGN §6, owner 2026-11-22: no
-# expansion — everything shows at once, most relevant first).
-# Featured row: name (linked) / one-line hook / optional body / tags. 3–4 items.
+# Projects — all projects, displayed newest-first (owner, 2026-11-24 —
+# supersedes the earlier "most relevant first" order; no expansion,
+# everything shows at once, DESIGN §6).
+# Featured row: name (linked) / one-line hook / optional body / tags.
 # Archive row: same shape, one-line description, year in the meta line.
 # Featured = the projects the editor vouches for: public, substantive, and the work I'd point a visitor to.
 # Archive = everything else that still exists: one line each, nothing deleted.
@@ -8,8 +9,20 @@
 # Row format (owner, 2026-11-22): Name [GitHub] [Demo] — explicit labels, the
 # name is plain text, GitHub first, demo (or arXiv for the papers) second.
 # Order of the `links` array = order on the row.
+#
+# Newest-first key: the `year` field below ("2022 - present" sorts first —
+# ongoing work is the newest).
 
 featured:
+  - name: Personal Website
+    hook: "You're looking at it right now!"
+    body: "This website undergoes overhauls and updates every once in a while. The full source code and past versions can be found on my GitHub."
+    year: "2022 - present"
+    links:
+      - label: GitHub
+        href: https://github.com/awang9999/mysite-2.0
+        external: true
+
   - name: Hearts
     hook: "A single-player Hearts card game — from idea to hosted web app in a few hours, built with Kiro."
     body: "A friend's grandparents were tired of ads in the Hearts games they could find, so I built a clean one. TypeScript, AWS, prompt to production in an afternoon."
@@ -22,6 +35,17 @@ featured:
         href: https://hearts.alexander-wang.net
         external: true
     year: 2025 # confirmed by owner 2026-11-21
+
+  - name: Neural Network Training Sensitivity
+    body: "A study of how similar fine-tuned neural networks stay, that ended as a pruning algorithm shrinking OPT-1.3B by 20% with little perplexity loss."
+    year: 2024
+    links:
+      - label: GitHub
+        href: https://github.com/awang9999/nn-sensitivity-research
+        external: true
+      - label: arXiv
+        href: https://arxiv.org/abs/2406.00061
+        external: true
 
   - name: MathSearch
     hook: "A search engine for equations — find a formula in academic PDFs and textbooks by image."
@@ -45,22 +69,3 @@ featured:
         href: https://arxiv.org/abs/2207.01483
         external: true
     year: 2021
-  - name: Neural Network Training Sensitivity
-    body: "A study of how similar fine-tuned neural networks stay, that ended as a pruning algorithm shrinking OPT-1.3B by 20% with little perplexity loss."
-    year: 2024
-    links:
-      - label: GitHub
-        href: https://github.com/awang9999/nn-sensitivity-research
-        external: true
-      - label: arXiv
-        href: https://arxiv.org/abs/2406.00061
-        external: true
-
-  - name: Personal Website
-    hook: "You're looking at it right now!"
-    body: "This website undergoes overhauls and updates every once in a while. The full source code and past versions can be found on my GitHub."
-    year: "2022 - present"
-    links:
-      - label: GitHub
-        href: https://github.com/awang9999/mysite-2.0
-        external: true

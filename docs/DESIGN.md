@@ -207,7 +207,7 @@ Rationale: if motion doesn't communicate state (hover, expanded, focus), it's no
 
 This is the signature page. One language: **rows**. No cards, no images, no grid.
 
-- **Every project displays at once, in order** (owner, 2026-11-22 — the `Show all N projects` expansion is removed). The `featured` / `archive` split in `projects.yaml` survives only as a *row-shape* distinction; both sets render into one `<ul class="rows">`, most relevant first.
+- **Every project displays at once, newest-first** (owner, 2026-11-24 — supersedes "most relevant first"; the `Show all N projects` expansion was removed 2026-11-22). The `featured` / `archive` split in `projects.yaml` survives only as a *row-shape* distinction; both sets render into one `<ul class="rows">`. Ongoing work (`2022 - present`) sorts first; the `year` field is the sort key.
 - **Featured rows** (Hearts, MathSearch, ProjectX 2021 — owner-approved 2026-11-21):
   1. **Line 1:** project name (`--text-md`, 500) — linked, accent on hover, external arrow if off-site
   2. **Line 2:** 1–3 line description (`--text-base`, `--fg-muted`) *(amended 2026-11-21: owner-approved copy runs 1–3 lines)*

@@ -48,7 +48,7 @@ Markdown files use a YAML frontmatter block. Blog posts (and `blog/index.yaml`) 
 
 `projects.yaml` has two lists (pattern: DESIGN §6, rows, no images):
 
-- **Featured** — 3–4 projects, newest or most-relevant first. The editor's vouch: public, substantive, and the work a visitor should actually look at. Fields: `name` (plain text — links are explicit, see below), `hook` (one line, ≤ ~120 chars), optional `body` (1–3 sentences), `tags` (plain text, rendered with ` · ` separators), `links`, `year` (data only — featured rows don't display it).
+- **Featured** — 3–4 projects, **newest-first** (owner, 2026-11-24; ongoing work like `2022 - present` sorts first). The editor's vouch: public, substantive, and the work a visitor should actually look at. Fields: `name` (plain text — links are explicit, see below), `hook` (one line, ≤ ~120 chars), optional `body` (1–3 sentences), `tags` (plain text, rendered with ` · ` separators), `links`, `year` (displayed in every row's meta line — it is the newest-first sort key, owner 2026-11-24).
 - **Row format (owner, 2026-11-22): `Name [GitHub] [Demo]`** — the name is plain text; every link in `links` renders beside it with its explicit label, `· `-separated, in array order (GitHub first, then Demo / arXiv). No destination hides inside the name.
 - **Archive** — everything else that still exists: one line each (`name`, `line`, `year` in the meta line, optional `links`). Rendered in the same list, right after the featured rows — **everything displays at once, in order** (owner, 2026-11-22 — the `<details>` expansion was removed). The split only controls the row shape.
 

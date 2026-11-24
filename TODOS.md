@@ -54,6 +54,11 @@
 
 ---
 
+### 3.28 — Projects: newest-first order (2026-11-24, owner)
+- [x] **Owner**: "Can you rearrange the Projects newest-first?" — supersedes the "most relevant first" ordering.
+- [x] `content/projects.yaml` reordered by `year`: Personal Website (2022 – present) → Hearts (2025) → Neural Network Training Sensitivity (2024) → MathSearch (2022) → ProjectX 2021 (2021). Ongoing work sorts first. Entry content untouched (owner's own edits to the copy preserved).
+- [x] Docs: DESIGN §6, content/README, projects.astro header, file header comment.
+
 ### 3.27 — Cornell logo: readable wordmark (2026-11-24, owner)
 - [x] **Owner**: the Cornell chip (Powers CIS department seal — circular micro-text + small caption) is "too small to read" at 48 px; find a Cornell icon with larger text; **chip size stays**.
 - [x] Replaced `src/assets/logo-cornell.png` with the official **Cornell University wordmark** (Wikimedia SVG `Cornell_University_logo.svg`), cropped to the word "Cornell" (the inter-word gap at x 608–649 of the 10× render), centered on a **256 px transparent square** (text at 85% width → ~9 px cap height at 48 px display, comfortably readable).
