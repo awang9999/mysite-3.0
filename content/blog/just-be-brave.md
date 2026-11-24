@@ -3,7 +3,7 @@ title: Just Be Brave
 date: 2026-11-22
 slug: just-be-brave
 readingTime: 3
-summary: "In the age of agent-driven development, we should feel empowered to be brave."
+summary: "We should feel empowered to be brave, now more than ever."
 ---
 
 A couple of weeks ago at a routine standup, a teammate described a blocker: our 
