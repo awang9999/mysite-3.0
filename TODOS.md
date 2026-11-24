@@ -54,6 +54,13 @@
 
 ---
 
+### 3.27 — Cornell logo: readable wordmark (2026-11-24, owner)
+- [x] **Owner**: the Cornell chip (Powers CIS department seal — circular micro-text + small caption) is "too small to read" at 48 px; find a Cornell icon with larger text; **chip size stays**.
+- [x] Replaced `src/assets/logo-cornell.png` with the official **Cornell University wordmark** (Wikimedia SVG `Cornell_University_logo.svg`), cropped to the word "Cornell" (the inter-word gap at x 608–649 of the 10× render), centered on a **256 px transparent square** (text at 85% width → ~9 px cap height at 48 px display, comfortably readable).
+- [x] Themes verified: red wordmark in light; light silhouette in dark (the existing `brightness(0) invert(1)` rule — alpha preserved, no white chip).
+- [x] Docs: DESIGN.md §7 chip note + image inventory + resolved #23.
+- QA note: headless dark-mode screenshots need `localStorage.theme='dark'` seeded in a `<script>` injected **before** the pre-paint theme script (a bare `data-theme` injection gets stripped by the auto-mode logic); preview server must be started with `setsid nohup … &` or it dies when the tool shell exits.
+
 ### 3.26 — About text into the hero, no section (2026-11-22, owner correction)
 - [x] **Owner correction**: "I didn't mean an about section on the main page. Merge some of the text into the same text to the right of my profile image. Merge my current job description with what's in the About section into one or two small paragraphs. More formal education, in words. Forego the machine learning."
 - [x] **Hero copy** (content/home.md): `bio` = the job description (unchanged) + new `about` string = one short paragraph — "I graduated from Cornell University in 2022 with a dual degree in mathematics and computer science. A Bay Area native, I'm excited to be back after a couple of years in the cold." (formal, year and degree spelled out; "Cornell, math + computer science" and the ML sentence are gone). `emails` list → compact contact line ("Contact: … or …", mailto).
