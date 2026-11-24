@@ -32,7 +32,7 @@ Markdown files use a YAML frontmatter block. Blog posts (and `blog/index.yaml`) 
 | `lead` | (future prose pages) | no | One sentence, ≤ 90 chars, rendered under the h1 in muted text (DESIGN §4). |
 | `name`, `role`, `links` | home | yes | Hero: `name` is the h1; `role` is the muted line; `links` is a list of `{label, href, external?}` — 2–3 links (owner picks the set, DESIGN §11). |
 | `date` | posts, index.yaml | yes | ISO `YYYY-MM-DD`. The builder chooses the display format. |
-| `slug` | posts, index.yaml | yes | URL path under `/blog/`. Must match the filename stem. |
+| `slug` | posts, index.yaml | yes | URL under `/blog/<slug>.html`. Must match the filename stem. |
 | `summary` | posts, index.yaml | yes | One line, ≤ ~160 chars. The index row's excerpt. |
 | `readingTime` | posts, index.yaml | yes | Minutes, ~200 wpm, recomputed from final word count. |
 | `series`, `part` | posts, index.yaml | no | Group posts into a series; `part` 0-indexed for reading order. Drives the "In this series" nav. |

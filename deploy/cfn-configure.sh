@@ -17,9 +17,16 @@
 #      Referrer-Policy as structured security headers) — idempotent by name.
 #   2. OAI for the apex dist (idempotent by comment) + S3 bucket-policy
 #      grant for it (idempotent by Sid).
-#   3. MAIN dist (E91NPMQZ9M9NQ, serves www): headers policy + 404 CER.
+#   3. MAIN dist (E91NPMQZ9M9NQ, serves www): headers policy + 404 CER +
+#      default root object.
 #   4. APEX dist (E96YWX7J3SY11, serves apex): origin repoint to the main
-#      bucket + new OAI, headers policy + 404 CER.
+#      bucket + new OAI, headers policy + 404 CER + default root object.
+#
+# DefaultRootObject=index.html is REQUIRED on a plain S3 origin: without it
+# a request for / is a bucket LIST (s3:ListBucket, not granted to the OAI)
+# and the root 403s while every explicit path 200s (hit this live 2026-11-24;
+# the legacy dist never needed it because its old origin was an S3
+# WEBSITE endpoint, which serves index.html at / itself).
 #   5. Wait for BOTH distributions to reach "Deployed".
 #
 # Until deploy.sh runs, nothing visible changes: the apex dist's edge cache
@@ -178,7 +185,7 @@ echo "[cfn] OAI id: $OAI_ID"
 export OAI_ID
 
 # --- 3+4. Update both distributions -------------------------------------------
-echo "[cfn] Updating distributions (main: headers+404 · apex: origin repoint + headers+404)…"
+echo "[cfn] Updating distributions (main: headers+404+root · apex: origin repoint + headers+404+root)…"
 python3 - <<'PYEOF' || exit 13
 import json, os, subprocess, sys, tempfile
 
@@ -207,25 +214,48 @@ def as_list(node, key):
         items = [items]
     return items
 
-WANT_CER = {"ErrorCode": 404, "ResponsePagePath": "/404.html",
-            "ResponseCode": "404", "ErrorCachingMinTTL": 10}
+# Custom error responses, both of them. A plain S3 origin behind a
+# policy-scoped OAI answers 403 (NOT 404) for a nonexistent key — S3's
+# permission check on a missing resource denies first — so 403 must be
+# mapped to the 404 page too. (The legacy www dist carried a 2.0-era
+# 403 -> /index.html 200 CER that hid the quirk by serving the homepage
+# for every unknown URL; it gets replaced, not preserved.)
+WANT_CERS = [
+    {"ErrorCode": 403, "ResponsePagePath": "/404.html",
+     "ResponseCode": "404", "ErrorCachingMinTTL": 10},
+    {"ErrorCode": 404, "ResponsePagePath": "/404.html",
+     "ResponseCode": "404", "ErrorCachingMinTTL": 10},
+]
 
 def apply_headers_and_404(cfg, changed):
+    # Default root object: / -> /index.html (required on a plain S3 origin,
+    # see file header). Set on BOTH dists.
+    if cfg.get("DefaultRootObject") != "index.html":
+        cfg["DefaultRootObject"] = "index.html"
+        changed.append("default root object -> index.html")
     dcb = cfg["DefaultCacheBehavior"]
     if dcb.get("ResponseHeadersPolicyId") != policy_id:
         dcb["ResponseHeadersPolicyId"] = policy_id
         changed.append(f"headers policy -> {policy_id[:8]}")
     items = as_list(cfg.get("CustomErrorResponses"), "Items")
-    existing = next((c for c in items if str(c.get("ErrorCode")) == "404"), None)
-    if existing is None or {
-        "ErrorCode": existing.get("ErrorCode"),
-        "ResponsePagePath": existing.get("ResponsePagePath"),
-        "ResponseCode": str(existing.get("ResponseCode")),
-        "ErrorCachingMinTTL": existing.get("ErrorCachingMinTTL"),
-    } != WANT_CER:
-        items = [c for c in items if str(c.get("ErrorCode")) != "404"] + [dict(WANT_CER)]
-        cfg["CustomErrorResponses"] = {"Quantity": len(items), "Items": items}
-        changed.append("404 error response")
+    cer_changed = False
+    for want in WANT_CERS:
+        existing = next((c for c in items
+                         if str(c.get("ErrorCode")) == str(want["ErrorCode"])), None)
+        if existing is None or {
+            "ErrorCode": existing.get("ErrorCode"),
+            "ResponsePagePath": existing.get("ResponsePagePath"),
+            "ResponseCode": str(existing.get("ResponseCode")),
+            "ErrorCachingMinTTL": existing.get("ErrorCachingMinTTL"),
+        } != want:
+            cer_changed = True
+            changed.append(f"CER {want['ErrorCode']} -> "
+                           f"{want['ResponsePagePath']}/{want['ResponseCode']}")
+    if cer_changed:
+        others = [c for c in items
+                  if str(c.get("ErrorCode")) not in {str(w["ErrorCode"]) for w in WANT_CERS}]
+        cfg["CustomErrorResponses"] = {"Quantity": len(WANT_CERS + others),
+                                       "Items": [dict(w) for w in WANT_CERS] + others}
 
 def update(dist_id, repoint):
     # CLI v2.34: ETag is a top-level sibling of Distribution, not inside it.

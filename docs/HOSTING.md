@@ -70,6 +70,48 @@ Verified live on 2026-11-20 with the `awang` CLI profile (account `488985706349`
 
 **One bucket, both hostnames.** The legacy apex *bucket* is orphaned at cutover and removed after the soak period (§6); the legacy *distribution* stays — it serves the apex.
 
+### Serving on a plain S3 origin — the gotchas (all hit live, 2026-11-24)
+
+The bucket is private with policy-scoped OAI access, and CloudFront uses the
+plain S3 origin (not a website endpoint — those require public buckets). Four
+consequences shaped the build:
+
+1. **No directory indexing.** A plain S3 origin does not serve `index.html`
+   for a directory path — `GET /projects/` is a ListObjects request, which
+   403s (the OAI is granted `s3:GetObject` only). ⇒ Astro builds with
+   `build.format: 'file'` (+ `trailingSlash: 'never'`): every page is a plain
+   `.html` file and every URL is an explicit object key (`/projects.html`).
+2. **403, not 404, for missing keys.** S3's permission check on a missing
+   resource denies first, so nonexistent keys answer 403. ⇒ BOTH dists carry
+   a custom error response `403 → /404.html (404)` in addition to the
+   ordinary `404 → /404.html (404)`. (The legacy www dist carried a 2.0-era
+   `403 → /index.html (200)` CER — an SPA-era hack that served the homepage
+   for every unknown URL; it was removed.)
+3. **`DefaultRootObject = index.html`** is required on both dists. Without
+   it, `GET /` is a list request → 403, while every explicit path works.
+   (The legacy apex dist never needed it: its old origin was an S3 *website*
+   endpoint, which indexes directories itself.)
+4. **The `/old/` archive has no directory index either** — the footer and
+   changelog link the explicit file `/old/index.html`.
+
+Deploy-mechanics quirks hit the same day (encoded in `deploy/`):
+
+- Header passes are self-copies with `--metadata-directive REPLACE`, which
+  drops any unspecified metadata — with no explicit `--content-type` S3
+  stamps `binary/octet-stream` (it does NOT re-derive from the extension).
+  So each pass sets both Cache-Control and a per-extension Content-Type.
+- No catch-all header pass: `aws s3 cp` pattern matching lets the LAST
+  matching pattern win, so a trailing `--include "*"` re-includes everything
+  (it once clobbered the whole bucket with octet-stream). A post-pass audit
+  fails the deploy if any object escaped the passes.
+- `copy-object` has no `--copy-source-version-id` parameter (rollback uses
+  the `?versionId=` query-string form; legacy pre-versioning objects have
+  the literal version id `null`, which that form accepts).
+- AWS CLI v2.34 removed `--content-type-detect`; OAI list commands were
+  renamed (`list-cloud-front-origin-access-identities`), and several JSON
+  shapes changed (ETag is a top-level sibling, list items nest under
+  `*List.Items`, delete markers are a separate list).
+
 ### Why this shape
 
 - **Static multi-page site ⇒ no SPA fallback needed.** Every page is a real URL backed by a real `.html` file, plus one `404.html`. This is what lets the whole origin be "just S3 files" — no rewrite rules, no behavior on missing paths, cleanest possible cache.

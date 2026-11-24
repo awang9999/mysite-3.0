@@ -13,12 +13,14 @@ nav:
   # home hero copy, so "About" links to the main page.
   - label: About
     href: /
+  # .html URLs: 'file' build format — plain S3 origin has no directory
+  # index, so every page must be an explicit object key (HOSTING §3).
   - label: Experience
-    href: /experience
+    href: /experience.html
   - label: Projects
-    href: /projects
+    href: /projects.html
   - label: Blog
-    href: /blog
+    href: /blog.html
   - label: Résumé
     href: /resume.pdf
     newTab: true # owner 2026-11-22: PDF opens in a new tab, site stays open
@@ -33,9 +35,9 @@ footer:
       href: https://github.com/awang9999
       external: true
     - label: Changelog
-      href: /changelog
+      href: /changelog.html
     - label: Old site
-      href: /old/
+      href: /old/index.html  # explicit file: plain S3 origin has no directory index (HOSTING §3)
 
 # Social accounts. Owner decision 2026-11-21: no twitter/instagram (stale/unused) — removed.
 # DESIGN: no icon row in the footer; these are metadata for links where relevant.

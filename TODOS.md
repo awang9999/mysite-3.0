@@ -48,7 +48,13 @@
 - [x] **4.2** CloudFront config — ✅ **RUN 2026-11-22:** `deploy/cfn-configure.sh` — response-headers policy `8ff123cd-…` (HSTS/nosniff/referrer as *structured* security headers — CLI v2.34 quirks hit + fixed), 404 → `/404.html` custom error response on both dists, apex dist origin **repointed** to the 3.0 bucket (OAI `EP45V9TDLIFAG`). Both dists Deployed. Idempotent (re-run safe).
 - [x] **4.3** S3 versioning — ✅ **RUN 2026-11-22:** versioning **Enabled** on `www.alexander-wang.net`.
 - [x] **4.4** 2.0 archive — ✅ **RUN 2026-11-22:** `old-archive/` built (34 MB, 99 files, 6 deep-link fallbacks, hero video included; 2.0 source tree left clean).
-- [~] **4.5** Cutover + verification — **NOT run (owner's word):** `deploy.sh` (the content swap) + `verify-live.sh` (9 checks: 3.0 on apex, headers, 404, canonical, www mode, `/old/`, `/old/blog/`, direct-S3 403) via `deploy/cutover.sh` (gated, `--dry-run`, resumable). Rollback: `rollback.sh`.
+- [x] **4.5** Cutover + verification — ✅ **RUN 2026-11-24 (owner go):** `deploy/cutover.sh` (gated) → `deploy.sh` content swap → `verify-live.sh` **17/17 green** on both hostnames. `deploy/.cutover-at` = 2026-11-24T20:17:45Z (soak clock started). Rollback manifest restored to the pre-cutover 2.0 state (`deploy/rollback.sh` ready). Five live bugs found + fixed during the run — see 4.8.
+- [x] **4.8** Cutover-day fixes (2026-11-24, all in `deploy/` + config):
+  - **`build.format: 'file'`** — a plain S3 origin has no directory index, so `pretty`-style `/projects/` URLs 403 (they're ListObjects requests). Every page is now a plain `.html` file (`/projects.html`); all internal links updated; `navLabelFor` tolerates the suffix. HOSTING §3 documents all four origin gotchas.
+  - **403 CER on both dists** — S3 answers 403 (not 404) for missing keys; `403 → /404.html (404)` added alongside the 404 CER; the legacy 2.0-era `403 → /index.html (200)` hack on the www dist removed (it served the homepage for every unknown URL).
+  - **`DefaultRootObject=index.html`** on both dists (the apex root 403'd without it; the legacy dist never needed it because its old origin was a website endpoint).
+  - **Header passes**: per-extension Content-Type now set explicitly (`REPLACE` drops unspecified metadata → `binary/octet-stream` otherwise); the broken catch-all pass deleted (s3 cp: last matching pattern wins) and replaced by a post-pass **audit** that fails the deploy if any object escaped the passes.
+  - **`rollback.sh`**: `copy-object` has no `--copy-source-version-id` — restored the `?versionId=` query-string form (works for legacy `null`-version objects; the whole pre-cutover bucket state is such objects). Also: `deploy.sh` snapshot comprehension shadowing bug fixed; `check()` grep/pipefail silent-errexit fixed; `verify-live.sh` checks updated to the file-format URLs + `/old/index.html`. AWS CLI v2.34: `--content-type-detect` removed from the CLI.
 - [~] **4.6** Decommission — **scripted, not run:** `deploy/decommission.sh` (soak check vs `deploy/.cutover-at`, default 7 days, type-to-confirm per step; orphaned 2.0 bucket → CircleCI. Legacy dist intentionally kept.)
 - [ ] **4.7** *(later, owner's word)* Remove `/old/` and the footer link.
 
@@ -178,4 +184,5 @@
 
 ## Blocked / parked
 
-- (none — Phase 4 waits on the owner's whole-Phase-3 review)
+- **Soak period (started 2026-11-24T20:17:45Z)** — after 7+ days: `./deploy/decommission.sh` (orphaned 2.0 bucket + CircleCI; legacy dist stays).
+- **4.7** — remove `/old/` + the footer link: owner's word, after decommission.

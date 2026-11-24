@@ -67,9 +67,13 @@ restored = pruned = 0
 for e in manifest:
     if e["DeleteMarker"]:
         continue
+    # copy-object has NO --copy-source-version-id parameter — the version
+    # must be embedded in the CopySource query string. This form also works
+    # for legacy pre-versioning objects, whose VersionId is the literal
+    # string "null" (verified 2026-11-24 against the live bucket, whose
+    # pre-cutover content is entirely such legacy objects).
     r = aws("s3api", "copy-object",
-            "--copy-source", f"{bucket}/{e['Key']}",
-            "--copy-source-version-id", e["VersionId"],
+            "--copy-source", f"{bucket}/{e['Key']}?versionId={e['VersionId']}",
             "--bucket", bucket, "--key", e["Key"],
             "--metadata-directive", "COPY")
     restored += 1

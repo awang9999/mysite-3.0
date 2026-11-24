@@ -136,6 +136,9 @@ export const blogIndex = loadYaml<BlogIndexFile>('blog/index.yaml');
 export const changelog = loadYaml<ChangelogFile>('changelog.yaml');
 
 // Nav label for a given path (used as the page h1 on subpages).
+// Tolerates the .html suffix so call sites may pass either the URL
+// (/projects.html, 'file' build format) or the bare path (/projects).
 export function navLabelFor(path: string): string {
-  return site.nav.find((item) => item.href === path)?.label ?? path;
+  const norm = (p: string) => p.replace(/\.html$/, '');
+  return site.nav.find((item) => norm(item.href) === norm(path))?.label ?? path;
 }

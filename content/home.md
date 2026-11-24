@@ -17,7 +17,7 @@ links:
     href: https://github.com/awang9999
     external: true
   - label: Blog
-    href: /blog
+    href: /blog.html
 
 ---
 

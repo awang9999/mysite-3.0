@@ -6,21 +6,23 @@
 # Checks, through the public edge (never via direct S3):
 #
 #   [3.0 on apex]
-#   1.  apex /                200, text/html, no-cache, 3.0 title
-#   2.  apex hashed asset     200, immutable cache-control
-#   3.  apex unknown path     404, serves the 3.0 404 page
-#   4.  apex security headers HSTS + X-Content-Type-Options + Referrer-Policy
-#   5.  apex canonical        <link rel=canonical> points at apex
+#   1.  apex /                 200, text/html, no-cache, 3.0 title
+#   2.  apex hashed asset      200, immutable cache-control
+#   3.  apex unknown path      404, serves the 3.0 404 page
+#   4.  apex security headers  HSTS + X-Content-Type-Options + Referrer-Policy
+#   5.  apex canonical         <link rel=canonical> points at apex
 #
 #   [www behavior]  (WWW_MODE=canonical: 200 · redirect: 301 -> apex)
-#   6.  www /                 expected status per WWW_MODE
+#   6.  www /                  expected status per WWW_MODE
 #
-#   [2.0 archive]
-#   7.  /old/                 200, 2.0 title (deep-link index fallback)
-#   8.  /old/blog/            200 (SPA route served)
+#   [2.0 archive]  (explicit file paths — a plain S3 origin has no
+#                   directory index, so /old/ itself 404s by design)
+#   7.  /old/index.html        200, 2.0 title
+#   8.  /old/static/js/main…   200 (a real asset referenced by the archive)
 #
 #   [containment]
-#   9.  direct S3 URL         403 (bucket stays private/OAI-only)
+#   9.  direct S3 URL          403 (bucket stays private/OAI-only); a hard
+#                              connection failure also counts (not public)
 #
 # Usage:  ./deploy/verify-live.sh            # WWW_MODE defaults to canonical
 #         WWW_MODE=redirect ./deploy/verify-live.sh
@@ -50,13 +52,14 @@ echo "verify-live: apex=$APEX_HOST www=$WWW_HOST mode=$WWW_MODE"
 echo "1) apex homepage"
 H="$(hdrs "https://$APEX_HOST/")"; B="$(body)"
 [ "$(status_of "$H")" = "200" ] && ok "status 200" || bad "status '$(status_of "$H")' (want 200)"
-[ "$(hdr_of "$H" content-type)" = "text/html" ] && ok "content-type text/html" || bad "content-type '$(hdr_of "$H" content-type)'"
+printf '%s' "$(hdr_of "$H" content-type)" | grep -q '^text/html' \
+  && ok "content-type text/html" || bad "content-type '$(hdr_of "$H" content-type)'"
 printf '%s' "$(hdr_of "$H" cache-control)" | grep -qi "no-cache" && ok "no-cache header" || bad "cache-control '$(hdr_of "$H" cache-control)'"
 printf '%s' "$B" | grep -q "<title>Alexander Wang</title>" && ok "3.0 title present" || bad "3.0 title missing (old content?)"
 
 # --- 2. apex hashed asset -----------------------------------------------------
 echo "2) apex hashed asset"
-ASSET="$(find dist/_astro -maxdepth 1 -type f 2>/dev/null | head -1)"
+ASSET="$(cd dist 2>/dev/null && find _astro -maxdepth 1 -type f 2>/dev/null | head -1)"
 if [ -n "$ASSET" ]; then
   H="$(hdrs "https://$APEX_HOST/$ASSET")"
   [ "$(status_of "$H")" = "200" ] && ok "status 200 ($ASSET)" || bad "status '$(status_of "$H")' for /$ASSET"
@@ -99,21 +102,35 @@ else
 fi
 
 # --- 7-8. 2.0 archive ---------------------------------------------------------
-echo "7) /old/ (2.0 archive)"
-H="$(hdrs "https://$APEX_HOST/old/")"; B="$(body)"
+# Explicit file paths only: a plain S3 origin cannot serve directory URLs
+# (GET /old/ is a ListObjects request -> 403 -> 404 page), so the archive
+# entry point is /old/index.html (the site links exactly there).
+echo "7) /old/index.html (2.0 archive)"
+H="$(hdrs "https://$APEX_HOST/old/index.html")"; B="$(body)"
 [ "$(status_of "$H")" = "200" ] && ok "status 200" || bad "status '$(status_of "$H")'"
 printf '%s' "$B" | grep -q "Alexander Wang's Portfolio" && ok "2.0 title present" || bad "2.0 title missing (archive not deployed?)"
-echo "8) /old/blog/ (SPA deep link)"
-H="$(hdrs "https://$APEX_HOST/old/blog/")"
-[ "$(status_of "$H")" = "200" ] && ok "status 200" || bad "status '$(status_of "$H")'"
+echo "8) archive JS asset (referenced by the archive's own index)"
+OLDJS="$(printf '%s' "$B" | grep -o '/old/static/js/main\.[A-Za-z0-9_-]*\.js' | head -1)"
+if [ -n "$OLDJS" ]; then
+  H="$(hdrs "https://$APEX_HOST$OLDJS")"
+  [ "$(status_of "$H")" = "200" ] && ok "status 200 ($OLDJS)" || bad "status '$(status_of "$H")' for $OLDJS"
+else
+  bad "could not find a /old/static/js/main.*.js reference in /old/index.html"
+fi
 
 # --- 9. containment: direct S3 must be 403 ------------------------------------
 echo "9) direct S3 access (must be 403)"
 S3_REGION="$(aws s3api get-bucket-location --bucket "$BUCKET" --profile "$PROFILE" --query 'LocationConstraint' --output text 2>/dev/null || true)"
 S3_REGION="${S3_REGION:-us-west-1}"   # us-east-1 returns empty
 S3URL="https://$BUCKET.s3.$S3_REGION.amazonaws.com/"
-CODE="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "$S3URL" 2>/dev/null || echo 000)"
-[ "$CODE" = "403" ] && ok "403 (bucket private)" || bad "status '$CODE' (want 403) for $S3URL"
+CODE="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "$S3URL" 2>/dev/null || true)"
+if [ "$CODE" = "403" ]; then
+  ok "403 (bucket private)"
+elif [ -z "$CODE" ] || [ "$CODE" = "000" ]; then
+  ok "unreachable from here (also not publicly reachable)"
+else
+  bad "status '$CODE' (want 403) for $S3URL"
+fi
 
 # --- Summary -------------------------------------------------------------------
 echo

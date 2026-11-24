@@ -129,8 +129,8 @@ while True:
     else:
         break
 
-manifest = [{k: best[k][k] for k in ("Key", "VersionId", "DeleteMarker")}
-            for k in sorted(best)]
+manifest = [{field: best[obj_key][field] for field in ("Key", "VersionId", "DeleteMarker")}
+            for obj_key in sorted(best)]
 with open(outpath, "w") as f:
     json.dump(manifest, f, indent=1)
 print(f"[deploy] manifest: {len(manifest)} keys -> {outpath}")
@@ -143,24 +143,102 @@ aws s3 sync "$DIST_DIR/" "s3://$BUCKET/" \
   || fail "s3 sync failed" 30
 
 # --- 3. Two-tier cache headers (self-copy passes) ----------------------------
-# S3 already set correct content-types on upload (extension detection). These
-# passes rewrite only Cache-Control, per tier, by copying each object onto
-# itself. Entry points always revalidate; hashed assets cache for a year.
+# Entry points always revalidate; content-hashed assets cache for a year.
+# Each pass is a recursive self-copy over a DISJOINT include set, rewriting
+# BOTH Cache-Control and Content-Type.
+#
+# Why both: `--metadata-directive REPLACE` drops any metadata not given
+# explicitly, and with no content-type S3 stamps binary/octet-stream
+# (verified 2026-11-24 against the live bucket — it does NOT re-derive from
+# the extension). `--content-type-detect` was removed from the CLI in
+# v2.34, so the types are listed explicitly per extension.
 NO_CACHE="no-cache, no-store, must-revalidate"
 IMMUTABLE="public, max-age=31536000, immutable"
 
+t2_pass() { # include, content_type
+  aws s3 cp "s3://$BUCKET/" "s3://$BUCKET/" --recursive --profile "$PROFILE" \
+    --exclude "*" --include "$1" \
+    --cache-control "$NO_CACHE" --content-type "$2" --metadata-directive REPLACE \
+    --only-show-errors || fail "no-cache header pass ($1) failed" 31
+}
 log "Tier 2 (no-cache): *.html, manifest.json, robots.txt, favicon*"
-aws s3 cp "s3://$BUCKET/" "s3://$BUCKET/" --recursive --profile "$PROFILE" \
-  --exclude "*" \
-  --include "*.html" --include "manifest.json" --include "robots.txt" --include "favicon*" \
-  --cache-control "$NO_CACHE" --content-type-detect --metadata-directive REPLACE \
-  --only-show-errors || fail "no-cache header pass failed" 31
+t2_pass "*.html"        "text/html; charset=utf-8"
+t2_pass "manifest.json" "application/json; charset=utf-8"
+t2_pass "robots.txt"    "text/plain; charset=utf-8"
+t2_pass "favicon*"      "image/svg+xml"
 
-log "Tier 1 (immutable): everything else (content-hashed assets)"
-aws s3 cp "s3://$BUCKET/" "s3://$BUCKET/" --recursive --profile "$PROFILE" \
-  --exclude "*.html" --exclude "manifest.json" --exclude "robots.txt" --exclude "favicon*" \
-  --cache-control "$IMMUTABLE" --content-type-detect --metadata-directive REPLACE \
-  --only-show-errors || fail "immutable header pass failed" 32
+t1_pass() { # include, content_type  (tier-2 set always excluded)
+  aws s3 cp "s3://$BUCKET/" "s3://$BUCKET/" --recursive --profile "$PROFILE" \
+    --exclude "*" \
+    --exclude "*.html" --exclude "manifest.json" --exclude "robots.txt" --exclude "favicon*" \
+    --exclude "*.js" --exclude "*.css" --exclude "*.svg" --exclude "*.png" --exclude "*.jpg" \
+    --exclude "*.woff2" --exclude "*.woff" --exclude "*.ttf" --exclude "*.json" \
+    --exclude "*.txt" --exclude "*.pdf" --exclude "*.md" --exclude "*.map" --exclude "*.mp4" \
+    --include "$1" \
+    --cache-control "$IMMUTABLE" --content-type "$2" --metadata-directive REPLACE \
+    --only-show-errors || fail "immutable header pass ($1) failed" 32
+}
+log "Tier 1 (immutable): content-hashed assets, per-extension content-types"
+t1_pass "*.js"    "text/javascript; charset=utf-8"
+t1_pass "*.css"   "text/css; charset=utf-8"
+t1_pass "*.svg"   "image/svg+xml"
+t1_pass "*.png"   "image/png"
+t1_pass "*.jpg"   "image/jpeg"
+t1_pass "*.woff2" "font/woff2"
+t1_pass "*.woff"  "font/woff"
+t1_pass "*.ttf"   "font/ttf"
+t1_pass "*.json"  "application/json; charset=utf-8"
+t1_pass "*.txt"   "text/plain; charset=utf-8"
+t1_pass "*.pdf"   "application/pdf"
+t1_pass "*.md"    "text/markdown; charset=utf-8"
+t1_pass "*.map"   "application/json"
+t1_pass "*.mp4"   "video/mp4"
+
+# NOTE: no catch-all pass. `aws s3 cp` pattern matching lets the LAST
+# matching pattern win, so a trailing `--include "*"` re-includes everything
+# (verified 2026-11-24 — it clobbered every object with octet-stream).
+# Instead, the audit below fails loudly if any object escaped the passes.
+
+# --- 3b. Audit: every object must have a tier + a sane content-type ----------
+log "Auditing cache headers + content-types on every object…"
+BUCKET="$BUCKET" PROFILE="$PROFILE" python3 - <<'PYEOF' || fail "header audit failed" 33
+import json, os, subprocess, sys
+
+bucket, profile = os.environ["BUCKET"], os.environ["PROFILE"]
+def aws(*args):
+    r = subprocess.run(["aws", *args, "--profile", profile, "--output", "json"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        print(f"[deploy][ERROR] aws {' '.join(args[:2])}…: {r.stderr.strip()[:300]}", file=sys.stderr)
+        sys.exit(1)
+    return json.loads(r.stdout)
+
+T2 = "no-cache, no-store, must-revalidate"
+T1 = "public, max-age=31536000, immutable"
+bad, n = [], 0
+marker = ""
+while True:
+    args = ["s3api", "list-objects-v2", "--bucket", bucket]
+    if marker:
+        args += ["--continuation-token", marker]
+    page = aws(*args)
+    for obj in page.get("Contents", []):
+        head = aws("s3api", "head-object", "--bucket", bucket, "--key", obj["Key"])
+        cc, ct = head.get("CacheControl"), head.get("ContentType")
+        n += 1
+        if cc not in (T2, T1):
+            bad.append(f"{obj['Key']}: CacheControl={cc!r}")
+        if ct in (None, "", "binary/octet-stream", "application/octet-stream"):
+            bad.append(f"{obj['Key']}: ContentType={ct!r}")
+    if page.get("IsTruncated"):
+        marker = page.get("NextContinuationToken", "")
+    else:
+        break
+if bad:
+    print("\n".join("  [FAIL] " + b for b in bad[:20]), file=sys.stderr)
+    sys.exit(1)
+print(f"[deploy] audit ok — {n} objects, all with a tier + sane content-type")
+PYEOF
 
 # --- 4. Invalidate CloudFront (BOTH distributions) -----------------------------
 for D in $DIST_IDS; do
@@ -190,8 +268,11 @@ check() { # host path want_status [want_cache_substr]
   h="$(hdrs "$host" "$path")"
   [ -n "$h" ] || { echo "  [FAIL] $host$path: no response"; rc=1; return; }
   status="$(printf '%s' "$h" | head -1 | awk '{print $2}')"
-  cache="$(printf '%s' "$h" | grep -i '^cache-control:' | tail -1 | tr -d '\r' | sed 's/^[Cc]ache-[Cc]ontrol: //')"
-  ct="$(printf '%s' "$h" | grep -i '^content-type:' | tail -1 | tr -d '\r' | sed 's/^[Cc]ontent-[Tt]ype: //')"
+  # `|| true`: under `set -o pipefail` a grep with no match would kill the
+  # whole script via errexit before any [FAIL] line could print (verified
+  # 2026-11-24 during the cutover run).
+  cache="$(printf '%s' "$h" | grep -i '^cache-control:' | tail -1 | tr -d '\r' | sed 's/^[Cc]ache-[Cc]ontrol: //' || true)"
+  ct="$(printf '%s' "$h" | grep -i '^content-type:' | tail -1 | tr -d '\r' | sed 's/^[Cc]ontent-[Tt]ype: //' || true)"
   if [ "$status" != "$want_status" ]; then
     echo "  [FAIL] $host$path -> $status (want $want_status)"; rc=1; return
   fi
@@ -217,8 +298,12 @@ for HOST in "$APEX_HOST" "$WWW_HOST"; do
   printf '%s' "$h" | grep -qi '^content-type: *text/html' \
     || { echo "  [FAIL] $HOST homepage content-type not text/html"; rc=1; }
   check "$HOST" "/$asset_rel" "200" "immutable"
+  # 'file'-format page: explicit S3 object key (HOSTING §3) — a plain S3
+  # origin can't index directories, so /projects/ would 403.
+  check "$HOST" "/projects.html" "200" "no-cache"
   check "$HOST" "/nope-$(date +%s)" "404" ""
-  check "$HOST" "/old/" "200" ""
+  # Explicit file path: the /old/ archive has no directory index either.
+  check "$HOST" "/old/index.html" "200" ""
   for hdr in "strict-transport-security" "x-content-type-options" "referrer-policy"; do
     printf '%s' "$h" | grep -qi "^${hdr}:" \
       || { echo "  [FAIL] $HOST homepage missing header: $hdr"; rc=1; }
