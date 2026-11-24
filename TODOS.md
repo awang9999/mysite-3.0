@@ -54,6 +54,11 @@
 
 ---
 
+### 3.29 — Projects: remove MathSearch, pin Personal Website (2026-11-24, owner)
+- [x] **MathSearch removed entirely** from `content/projects.yaml` (git-recoverable; the Cornell Data Science repo stays online). No other content referenced it.
+- [x] **Personal Website pinned below Neural Network Training Sensitivity** — it is ongoing work, but it's the meta entry, not a project to lead with. Final order: Hearts (2025) → NN Sensitivity (2024) → Personal Website (2022 – present) → ProjectX 2021 (2021).
+- [x] Docs: DESIGN §6 (order rule + pinned note + row examples), projects.yaml header comment.
+
 ### 3.28 — Projects: newest-first order (2026-11-24, owner)
 - [x] **Owner**: "Can you rearrange the Projects newest-first?" — supersedes the "most relevant first" ordering.
 - [x] `content/projects.yaml` reordered by `year`: Personal Website (2022 – present) → Hearts (2025) → Neural Network Training Sensitivity (2024) → MathSearch (2022) → ProjectX 2021 (2021). Ongoing work sorts first. Entry content untouched (owner's own edits to the copy preserved).

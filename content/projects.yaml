@@ -10,19 +10,12 @@
 # name is plain text, GitHub first, demo (or arXiv for the papers) second.
 # Order of the `links` array = order on the row.
 #
-# Newest-first key: the `year` field below ("2022 - present" sorts first —
-# ongoing work is the newest).
+# Newest-first key: the `year` field. Personal Website is PINNED below
+# Neural Network Training Sensitivity (owner, 2026-11-24) — it is ongoing
+# work, but it's the meta entry, not a project to lead with.
+# (MathSearch removed entirely 2026-11-24; git-recoverable.)
 
 featured:
-  - name: Personal Website
-    hook: "You're looking at it right now!"
-    body: "This website undergoes overhauls and updates every once in a while. The full source code and past versions can be found on my GitHub."
-    year: "2022 - present"
-    links:
-      - label: GitHub
-        href: https://github.com/awang9999/mysite-2.0
-        external: true
-
   - name: Hearts
     hook: "A single-player Hearts card game — from idea to hosted web app in a few hours, built with Kiro."
     body: "A friend's grandparents were tired of ads in the Hearts games they could find, so I built a clean one. TypeScript, AWS, prompt to production in an afternoon."
@@ -47,15 +40,14 @@ featured:
         href: https://arxiv.org/abs/2406.00061
         external: true
 
-  - name: MathSearch
-    hook: "A search engine for equations — find a formula in academic PDFs and textbooks by image."
-    body: "Led 14 Cornell Data Science students building the prototype: YOLOv7 for equation detection, a siamese network for matching, and a React frontend on AWS."
-    tags: [ML, AWS, React]
+  - name: Personal Website
+    hook: "You're looking at it right now!"
+    body: "This website undergoes overhauls and updates every once in a while. The full source code and past versions can be found on my GitHub."
+    year: "2022 - present"
     links:
       - label: GitHub
-        href: https://github.com/CornellDataScience/MathSearch
+        href: https://github.com/awang9999/mysite-2.0
         external: true
-    year: 2022
 
   - name: ProjectX 2021
     hook: "First place in the Epidemiology category of UofT's undergraduate research competition."
