@@ -26,6 +26,19 @@ featured:
         external: true
     year: 2026
 
+  - name: Sted
+    hook: "A simple terminal text editor in Rust — built following Philipp Flenker's Hecto tutorial, then extended past it."
+    body: "Started from the Hecto tutorial series (https://philippflenker.com/hecto/) and grew past it: multi-buffer editing, syntax highlighting for Rust source, and a command bar, status bar, and message bar."
+    tags: [Rust, TUI]
+    links:
+      - label: GitHub
+        href: https://github.com/awang9999/sted
+        external: true
+      - label: Hecto tutorial
+        href: https://philippflenker.com/hecto/
+        external: true
+    year: 2026
+
   - name: Hearts
     hook: "A single-player Hearts card game — from idea to hosted web app in a few hours, built with Kiro."
     body: "A friend's grandparents were tired of ads in the Hearts games they could find, so I built a clean one. TypeScript, AWS, prompt to production in an afternoon."
