@@ -1,5 +1,5 @@
 ---
-title: Matrix Calculus — The Total Derivative
+title: "Matrix Calculus: The Total Derivative"
 date: 2023-03-21
 slug: matrix-calculus-chapter-2
 series: Matrix Calculus
@@ -8,7 +8,7 @@ readingTime: 9
 summary: "The total derivative: its definition, the Jacobian, the gradient, and the chain rule as plain matrix multiplication."
 ---
 
-At the end of the previous chapter, we briefly discussed single-variable, vector-valued functions and how the derivative generalizes to them. In this chapter, we will examine how the derivative generalizes to functions with multiple variables in the domain. This is unfortunately not a trivial generalization, and the definition we provide will seem cryptic at first. However, we will soon see that the definition provides several of the conveniences we would expect from the derivative — and maybe even some additional advantages.
+At the end of the previous chapter, we briefly discussed single-variable, vector-valued functions and how the derivative generalizes to them. In this chapter, we will examine how the derivative generalizes to functions with multiple variables in the domain. This is unfortunately not a trivial generalization, and the definition we provide will seem cryptic at first. However, we will soon see that the definition provides several of the conveniences we would expect from the derivative, and maybe even some additional advantages.
 
 ## Definition
 
@@ -36,7 +36,7 @@ $$
 \lim_{\mathbf{h} \to 0} \frac{\|\mathbf{f}(\mathbf{a}+\mathbf{h}) - \mathbf{f}(\mathbf{a}) - A(\mathbf{h})\|}{\|\mathbf{h}\|} = 0
 $$
 
-then we say $\mathbf{f}$ is totally differentiable at $\mathbf{a}$, and $A$ is the total derivative. The total derivative is usually denoted using Euler's notation:
+then we say $\mathbf{f}$ is totally differentiable at $\mathbf{a}$, and $A$ is the total derivative. The total derivative is usually denoted using Euler’s notation:
 
 $$
 A = D\mathbf{f}(\mathbf{a})
@@ -159,7 +159,7 @@ $$
 (f \circ g)'(a) = f'(g(a)) \cdot g'(a)
 $$
 
-If we let $y = f(u)$ and $u = g(x)$, we can express the chain rule through Leibniz's notation too:
+If we let $y = f(u)$ and $u = g(x)$, we can express the chain rule through Leibniz’s notation too:
 
 $$
 \frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}
@@ -179,15 +179,15 @@ We are now properly equipped to dive into the world of matrix calculus. In the f
 
 ## Sources
 
-- [Derivative — Wikipedia](https://en.wikipedia.org/wiki/Derivative)
-- [Total derivative — Wikipedia](https://en.wikipedia.org/wiki/Total_derivative)
-- [Chain rule — Wikipedia](https://en.wikipedia.org/wiki/Chain_rule)
-- [Gradient — Wikipedia](https://en.wikipedia.org/wiki/Gradient)
+- [Derivative (Wikipedia)](https://en.wikipedia.org/wiki/Derivative)
+- [Total derivative (Wikipedia)](https://en.wikipedia.org/wiki/Total_derivative)
+- [Chain rule (Wikipedia)](https://en.wikipedia.org/wiki/Chain_rule)
+- [Gradient (Wikipedia)](https://en.wikipedia.org/wiki/Gradient)
 - Dummit, Richard S. and Foote, Richard M. *Abstract Algebra*.
 - Strichartz, Robert. *The Way of Analysis*.
 
 ## In this series
 
-- [Matrix Calculus — Preface](/blog/matrix-calculus-preface)
-- [Matrix Calculus — Preliminaries](/blog/matrix-calculus-chapter-1)
-- [Matrix Calculus — The Total Derivative](/blog/matrix-calculus-chapter-2)
+- [Matrix Calculus: Preface](/blog/matrix-calculus-preface)
+- [Matrix Calculus: Preliminaries](/blog/matrix-calculus-chapter-1)
+- [Matrix Calculus: The Total Derivative](/blog/matrix-calculus-chapter-2)

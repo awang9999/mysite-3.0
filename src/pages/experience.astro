@@ -11,7 +11,7 @@ import { experience, site, navLabelFor } from '../lib/data';
 const extraLinks = (links: { label: string; href: string }[] | undefined) =>
   (links ?? []).slice(1);
 ---
-<Layout title={`${navLabelFor('/experience')} — ${site.title}`}>
+<Layout title={`${navLabelFor('/experience')} · ${site.title}`}>
   <div class="container page-top">
     <header class="page-header">
       <h1>{navLabelFor('/experience')}</h1>
@@ -45,7 +45,7 @@ const extraLinks = (links: { label: string; href: string }[] | undefined) =>
                 {
                   extraLinks(entry.links).map((link) => (
                     <span class="row-alt-links">
-                      {' · '}
+                      {' '}
                       <Link href={link.href} label={link.label} />
                     </span>
                   ))

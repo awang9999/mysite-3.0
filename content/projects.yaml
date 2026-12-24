@@ -18,7 +18,7 @@
 featured:
   - name: Sikwu
     hook: "A deterministic engine for Hong Kong (Cantonese) mahjong on the full 144-tile set, with a terminal UI you can play against basic AIs."
-    body: "The engine is a pure function of the ruleset, the wall, and the command stream — no RNG or I/O inside — so every match is exactly replayable. A Rust REPL/TUI ships alongside it: you take one seat of a four-player match against three legal-command AIs."
+    body: "The engine is a pure function of the ruleset, the wall, and the command stream (no RNG or I/O inside), so every match is exactly replayable. A Rust REPL/TUI ships alongside it: you take one seat of a four-player match against three legal-command AIs."
     tags: [Rust, TUI]
     links:
       - label: GitHub
@@ -27,7 +27,7 @@ featured:
     year: 2026
 
   - name: Sted
-    hook: "A simple terminal text editor in Rust — built following Philipp Flenker's Hecto tutorial, then extended past it."
+    hook: "A simple terminal text editor in Rust. Built following Philipp Flenker’s Hecto tutorial, then extended past it."
     body: "Started from the Hecto tutorial series (https://philippflenker.com/hecto/) and grew past it: multi-buffer editing, syntax highlighting for Rust source, and a command bar, status bar, and message bar."
     tags: [Rust, TUI]
     links:
@@ -37,8 +37,8 @@ featured:
     year: 2026
 
   - name: Hearts
-    hook: "A single-player Hearts card game — from idea to hosted web app in a few hours, built with Kiro."
-    body: "A friend's grandparents were tired of ads in the Hearts games they could find, so I built a clean one. TypeScript, AWS, prompt to production in an afternoon."
+    hook: "A single-player Hearts card game: from idea to hosted web app in a few hours, built with Kiro."
+    body: "A friend’s grandparents were tired of ads in the Hearts games they could find, so I built a clean one. TypeScript, AWS, prompt to production in an afternoon."
     tags: [TypeScript, AWS, Kiro]
     links:
       - label: GitHub
@@ -61,7 +61,7 @@ featured:
         external: true
 
   - name: Personal Website
-    hook: "You're looking at it right now!"
+    hook: "You’re looking at it right now!"
     body: "This website undergoes overhauls and updates every once in a while. The full source code and past versions can be found on my GitHub."
     year: "2022 - present"
     links:
@@ -70,7 +70,7 @@ featured:
         external: true
 
   - name: ProjectX 2021
-    hook: "First place in the Epidemiology category of UofT's undergraduate research competition."
+    hook: "First place in the Epidemiology category of UofT’s undergraduate research competition."
     body: "Led six students from Cornell studying how misinformation spread on social media during the pandemic: a BERT detector plus a virality model. Presented at the 2022 UofT AI conference."
     tags: [NLP, BERT]
     links:

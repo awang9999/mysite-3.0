@@ -1,16 +1,16 @@
 ---
-title: Matrix Calculus — Preliminaries
+title: "Matrix Calculus: Preliminaries"
 date: 2023-03-21
 slug: matrix-calculus-chapter-1
 series: Matrix Calculus
 part: 1
 readingTime: 10
-summary: "The derivative, re-expressed as the best linear approximation — the foundation the rest of the series builds on."
+summary: "The derivative, re-expressed as the best linear approximation: the foundation the rest of the series builds on."
 ---
 
 ## The Derivative
 
-We can begin the discussion of matrix calculus by revisiting the definition of a derivative. For many students, the difference quotient definition will be familiar. We will show that it is equivalent to defining the derivative as the best linear approximator of the function — a setup that lays the foundations for discussing derivatives of matrix-like objects.
+We can begin the discussion of matrix calculus by revisiting the definition of a derivative. For many students, the difference quotient definition will be familiar. We will show that it is equivalent to defining the derivative as the best linear approximator of the function, a setup that lays the foundations for discussing derivatives of matrix-like objects.
 
 Recall the difference quotient definition of the derivative. Let $U \subseteq \mathbb{R}$ be an open subset (for simplicity) and $f : U \to \mathbb{R}$ a sufficiently smooth, single variable, scalar-valued function. Let $a \in U$. Then we can define the derivative of $f$ at $a$ to be
 
@@ -26,7 +26,7 @@ $$
 
 This function is unique to $f$, although that property will not be proven here. Refer to Strichartz, Chapter 5, for more details.
 
-If you are unfamiliar with the rigorous definitions of "open subset" or "sufficiently smooth," that is fine. The idea behind them in the definition is to rule out the case where we try to define the derivative of a non-differentiable function. A more rigorous discussion of differentiability and subset topology belongs to an analysis course and is unfortunately out of scope for this guide.
+If you are unfamiliar with the rigorous definitions of “open subset” or “sufficiently smooth,” that is fine. The idea behind them in the definition is to rule out the case where we try to define the derivative of a non-differentiable function. A more rigorous discussion of differentiability and subset topology belongs to an analysis course and is unfortunately out of scope for this guide.
 
 Now observe how we can convert the difference quotient expression into a linear approximation. If we remove the limit, then there must exist a function $\epsilon(h)$ representing the error between the difference quotient and the derivative at a point. We know that $\epsilon(h)$ must satisfy $\lim_{h \to 0} \epsilon(h) = 0$. <!-- NOTE: 2.0 original wrote lim_{x→0} ε(h) — limit variable mismatched the function's argument; corrected to h --> So we can write
 
@@ -286,19 +286,19 @@ $$
 
 This shows that the linearity property holds for single-variable, vector-valued functions as well.
 
-We now have the necessary tools to discuss the total derivative — what it means, what it is comprised of, and how to begin computing it — in the next chapter.
+We now have the necessary tools to discuss the total derivative in the next chapter: what it means, what it is comprised of, and how to begin computing it.
 
 ## Sources
 
-- [Partial derivative — Wikipedia](https://en.wikipedia.org/wiki/Partial_derivative)
-- [Derivative — Wikipedia](https://en.wikipedia.org/wiki/Derivative)
-- [Directional derivative — Wikipedia](https://en.wikipedia.org/wiki/Directional_derivative)
-- [Linear map — Wikipedia](https://en.wikipedia.org/wiki/Linear_map)
+- [Partial derivative (Wikipedia)](https://en.wikipedia.org/wiki/Partial_derivative)
+- [Derivative (Wikipedia)](https://en.wikipedia.org/wiki/Derivative)
+- [Directional derivative (Wikipedia)](https://en.wikipedia.org/wiki/Directional_derivative)
+- [Linear map (Wikipedia)](https://en.wikipedia.org/wiki/Linear_map)
 - Strichartz, Robert. *The Way of Analysis*.
 - Rudin, Walter. *Principles of Mathematical Analysis*.
 
 ## In this series
 
-- [Matrix Calculus — Preface](/blog/matrix-calculus-preface)
-- [Matrix Calculus — Preliminaries](/blog/matrix-calculus-chapter-1)
-- [Matrix Calculus — The Total Derivative](/blog/matrix-calculus-chapter-2)
+- [Matrix Calculus: Preface](/blog/matrix-calculus-preface)
+- [Matrix Calculus: Preliminaries](/blog/matrix-calculus-chapter-1)
+- [Matrix Calculus: The Total Derivative](/blog/matrix-calculus-chapter-2)

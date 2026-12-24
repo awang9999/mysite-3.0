@@ -6,7 +6,7 @@
 name: Alexander Wang
 role: Software Engineer II @ Amazon (AWS HealthOmics)
 bio: I develop the backend systems that let bioinformaticians run workflows on AWS. I also pioneered the agentic integrations that simplify AWS HealthOmics for scientists and medical professionals.
-about: I hold a dual degree from Cornell University in mathematics and computer science. When I'm not building, I like to hike, run, cook, game, and do math.
+about: I hold a dual degree from Cornell University in mathematics and computer science. When I’m not building, I like to hike, run, cook, game, and do math.
 emails:
   - alexander.wang2001@gmail.com
 links:

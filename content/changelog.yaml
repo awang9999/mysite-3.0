@@ -27,7 +27,7 @@ entries:
   - version: 2.2.0
     date: March 2023
     body: |-
-      The blog and 3 articles have been published in this version! On the technical side of things, I added the following node packages to handle rendering markdown text and LaTeX: react-katex, react-markdown, rehype-katex, remark-gfm, and remark-math. Markdown components now translate to HTML components with customizable CSS using the remark/rehype pipelines. I'm excited to deliver more articles in the near future!
+      The blog and 3 articles have been published in this version! On the technical side of things, I added the following node packages to handle rendering markdown text and LaTeX: react-katex, react-markdown, rehype-katex, remark-gfm, and remark-math. Markdown components now translate to HTML components with customizable CSS using the remark/rehype pipelines. I’m excited to deliver more articles in the near future!
 
   - version: 2.1.0
     date: January 2023

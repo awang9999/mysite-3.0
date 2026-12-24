@@ -13,7 +13,7 @@ posts:
     readingTime: 3
 
   - slug: matrix-calculus-chapter-2
-    title: Matrix Calculus — The Total Derivative
+    title: "Matrix Calculus: The Total Derivative"
     date: 2023-03-21
     summary: "The total derivative: its definition, the Jacobian, the gradient, and the chain rule as plain matrix multiplication."
     readingTime: 9
@@ -21,17 +21,17 @@ posts:
     part: 2
 
   - slug: matrix-calculus-chapter-1
-    title: Matrix Calculus — Preliminaries
+    title: "Matrix Calculus: Preliminaries"
     date: 2023-03-21
-    summary: "The derivative, re-expressed as the best linear approximation — the foundation the rest of the series builds on."
+    summary: "The derivative, re-expressed as the best linear approximation: the foundation the rest of the series builds on."
     readingTime: 10
     series: Matrix Calculus
     part: 1
 
   - slug: matrix-calculus-preface
-    title: Matrix Calculus — Preface
+    title: "Matrix Calculus: Preface"
     date: 2023-03-21
-    summary: "Matrix calculus has no home in the standard curriculum — this series builds it from multivariable calculus, aimed at machine learning."
+    summary: "Matrix calculus has no home in the standard curriculum. This series builds it from multivariable calculus, aimed at machine learning."
     readingTime: 3
     series: Matrix Calculus
     part: 0

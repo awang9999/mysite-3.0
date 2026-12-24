@@ -28,7 +28,7 @@ const partLabel =
     ? `Part ${post.data.part} of ${post.data.series}`
     : null;
 ---
-<Layout title={`${post.data.title} — ${site.title}`} description={post.data.summary}>
+<Layout title={`${post.data.title} · ${site.title}`} description={post.data.summary}>
   <Fragment slot="head">
     <link rel="stylesheet" href="/katex/katex.min.css" />
   </Fragment>
@@ -36,8 +36,9 @@ const partLabel =
     <header class="page-header">
       <h1>{post.data.title}</h1>
       <p class="post-meta">
-        {formatDate(post.data.date.toISOString().slice(0, 10))} · {post.data.readingTime} min read{partLabel ? ` · ${partLabel}` : ''}
+        {formatDate(post.data.date.toISOString().slice(0, 10))} · {post.data.readingTime} min read
       </p>
+      {partLabel && <p class="post-meta">{partLabel}</p>}
     </header>
     <div class="prose">
       <Content />

@@ -10,7 +10,7 @@ import Link from "../components/Link.astro";
 import { projects, site, navLabelFor } from "../lib/data";
 ---
 
-<Layout title={`${navLabelFor("/projects")} — ${site.title}`}>
+<Layout title={`${navLabelFor("/projects")} · ${site.title}`}>
     <div class="container container--wide page-top">
         <header class="page-header">
             <h1>{navLabelFor("/projects")}</h1>
@@ -24,7 +24,7 @@ import { projects, site, navLabelFor } from "../lib/data";
                         {project.name}
                         {(project.links ?? []).map((link) => (
                             <span class="row-alt-links">
-                                {" · "}
+                                {" "}
                                 <Link href={link.href} label={link.label} />
                             </span>
                         ))}
