@@ -16,6 +16,16 @@
 # (MathSearch removed entirely 2026-11-24; git-recoverable.)
 
 featured:
+  - name: Sikwu
+    hook: "A deterministic engine for Hong Kong (Cantonese) mahjong on the full 144-tile set, with a terminal UI you can play against basic AIs."
+    body: "The engine is a pure function of the ruleset, the wall, and the command stream — no RNG or I/O inside — so every match is exactly replayable. A Rust REPL/TUI ships alongside it: you take one seat of a four-player match against three legal-command AIs."
+    tags: [Rust, TUI]
+    links:
+      - label: GitHub
+        href: https://github.com/awang9999/sikwu
+        external: true
+    year: 2026
+
   - name: Hearts
     hook: "A single-player Hearts card game — from idea to hosted web app in a few hours, built with Kiro."
     body: "A friend's grandparents were tired of ads in the Hearts games they could find, so I built a clean one. TypeScript, AWS, prompt to production in an afternoon."
