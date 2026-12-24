@@ -34,9 +34,6 @@ featured:
       - label: GitHub
         href: https://github.com/awang9999/sted
         external: true
-      - label: Hecto tutorial
-        href: https://philippflenker.com/hecto/
-        external: true
     year: 2026
 
   - name: Hearts
