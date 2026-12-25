@@ -6,6 +6,12 @@
 # "Just Be Brave" — see src/pages/blog/index.astro.)
 
 posts:
+  - slug: why-study-math
+    title: What is the point of studying math anymore?
+    date: 2026-12-24
+    summary: "In 2026, AI proved the Riemann Hypothesis and cracked Navier-Stokes. Mathematicians should be unsettled. But the point of studying math was never the theorems."
+    readingTime: 5
+
   - slug: whitney-trip-report
     title: "Trip Report: Mt. Whitney, November 2026"
     date: 2026-12-24
