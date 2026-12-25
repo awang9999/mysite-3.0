@@ -6,6 +6,12 @@
 # "Just Be Brave" — see src/pages/blog/index.astro.)
 
 posts:
+  - slug: whitney-trip-report
+    title: "Trip Report: Mt. Whitney, November 2026"
+    date: 2026-12-24
+    summary: "Two lottery losses, an off-season permit, and a November snowstorm. No summit, but I learned a lot and survived a very cold night."
+    readingTime: 4
+
   - slug: just-be-brave
     title: Just Be Brave
     date: 2026-11-22
