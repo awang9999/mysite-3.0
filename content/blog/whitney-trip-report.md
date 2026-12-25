@@ -3,7 +3,7 @@ title: "Trip Report: Mt. Whitney, November 2026"
 date: 2026-12-24
 slug: whitney-trip-report
 readingTime: 4
-summary: "Two lottery losses, an off-season permit, and a November snowstorm. No summit, but I learned a lot and survived a very cold night."
+summary: "We didn’t make it to the top (nobody did that day) and we camped in freezing temperatures."
 ---
 
 I didn’t make it to the top. Not even close. Nevertheless, I learned a lot about the hike and the region, spent intentional time with two close friends, and survived a night in freezing temperatures.

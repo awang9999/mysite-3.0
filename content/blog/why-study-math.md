@@ -3,7 +3,7 @@ title: What is the point of studying math anymore?
 date: 2026-12-24
 slug: why-study-math
 readingTime: 5
-summary: "In 2026, AI proved the Riemann Hypothesis and cracked Navier-Stokes. Mathematicians should be unsettled. The theorems are cheap now; here is what is not."
+summary: "In 2026, AI proved the Riemann Hypothesis and cracked Navier-Stokes. Frontier mathematics has changed forever but your skills are still in high demand."
 ---
 
 In September, an internal [OpenAI](https://openai.com/index/navier-stokes-solution/) system produced a 166-page proof, formally verified in Lean, that the [Navier-Stokes equations](https://openai.com/index/navier-stokes-solution/) can blow up in finite time. That resolves one of the seven Millennium Prize Problems in the negative: smooth global solutions do not always exist. In November, [Levent Alpöge](https://en.wikipedia.org/wiki/Levent_Alp%C3%B6ge), a mathematician at Anthropic, posted a proof of the [Riemann Hypothesis](https://www.quantamagazine.org/updates/transformation/a-claimed-proof-of-the-riemann-hypothesis/) written with Claude. It was released as a Lean formalization of roughly 17 million lines and confirmed by the people who maintain the world’s math library. It proves the stronger generalized version.
