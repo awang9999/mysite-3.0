@@ -8,6 +8,8 @@ summary: "Two lottery losses, an off-season permit, and a November snowstorm. No
 
 I didn’t make it to the top. Not even close. Nevertheless, I learned a lot about the hike and the region, spent intentional time with two close friends, and survived a night in freezing temperatures.
 
+![Mount Whitney](../../src/assets/whitney1.jpg)
+
 I have been studying this hike and this mountain since 2024. I entered the summer lottery twice and lost both times. So I decided to try in the off-season, right after the summer permit quota ended. Whitney Zone permits are required year-round, but we were able to pull one for November once the lottery season closed. The trail’s median first-snow date is mid-November, so I took a chance and talked two close friends into hiking with me.
 
 As the trip got closer, the El Niño pattern struck Southern California and brought the first big snowstorm to Mount Whitney, the weekend right before we left. What luck!
@@ -18,11 +20,15 @@ We left the Bay Area and took Highway 50 toward South Lake Tahoe, planning to ru
 
 We hiked to the Columns anyway, trying to reach them before dark. They are best described as otherworldly: sandstone pillars 10 to 20 feet tall, cut directly into the cliffside on a beach beside the lake, forming grottoes that extend a couple of feet into the cliff. We speed-hiked up, caught the sunset on the beach, and made our way back to the car in the dark.
 
+![Crowley Lake and the Columns](../../src/assets/crowley.jpg)
+
 Back in the car, we continued on to Lone Pine, grabbed dinner, and prepped for the next day’s hike.
 
 On November 2 we made it to the trailhead and began the hike. Our packs were quite heavy: two tents and food for three. But since the plan had shifted from a summit push to spending a night in the mountains, we took a more relaxed pace and slowly made our way to Outpost Camp.
 
 The storm had hit just days before, so once we were past 9,000 feet the trail was mostly covered in snow 6 to 12 inches thick. The conditions turned me into a supporter of hiking poles, as previously I did not believe in their utility. Around 10,000 feet I started feeling some minor effects of altitude sickness, but we pushed forward to Mirror Lake. We spent a couple of minutes there and ultimately decided to head back to Outpost Camp and set up our tents.
+
+![Mirror Lake above Outpost Camp](../../src/assets/mirror_lake.jpg)
 
 Along the way, we heard from hikers heading down that the snow at Trail Camp, our original camping destination, was up to about hip level. The altitude sickness, along with those reports, led us to spend the night at a lower elevation.
 
@@ -41,5 +47,7 @@ The lessons learned:
 - Nights below 32°F are extremely cold and not recommended.
 
 After some food and recovery, we went to visit the Mobius Arch in Alabama Hills, a very cool rock formation in the desert near Lone Pine. Having completed the massive hike, this 1.5-mile loop was a cakewalk in comparison.
+
+![Mobius Arch in Alabama Hills](../../src/assets/mobius.jpg)
 
 On the drive back, we took I-5 through Bakersfield, which was the standard I-5 experience. The only noteworthy event was that my car got about 38 mpg for most of the flat sections of the state, a record for me. All hail the Mercedes C300.

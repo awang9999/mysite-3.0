@@ -1018,6 +1018,16 @@ main .katex-display > .katex {
   margin-bottom: 0;
 }
 
+/* Trip-report photos: Astro rewrites the src to an optimized, content-hashed
+   WebP and stamps intrinsic width/height; this keeps them inside the prose
+   column and on the type scale. */
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  margin: var(--space-4) 0;
+}
+
 /* End of post: the link back to /blog (DESIGN §4 — nav rationale: posts are
    the only long pages and they end with a link back to /blog). */
 .post-nav {
