@@ -14,7 +14,7 @@ Mathematics has always carried a romantic reputation, and it earns it. The image
 
 What is being lost is not really the theorems. It is the story about how theorems get made. The new proofs do not fit that story. Alpöge worked with a model. OpenAI’s result came from an internal system. OpenAI later announced it had cracked around 700 outstanding problems.
 
-The implication is uncomfortable. You no longer need to be the smartest person in the room. You need access: to compute, to frontier models, to the funding that rents them. Discovery is becoming capital-intensive the way experimental physics became capital-intensive, except faster, because the machines that do the work are cheap to rent relative to a particle accelerator and are concentrated in a handful of labs. The gatekeeper has not disappeared. It has changed species. Talent still matters, but money is now a necessary condition alongside it. The romantic myth said resources were irrelevant to mathematical greatness. The industrial reality says otherwise.
+The implication is that talent alone is no longer enough. You also need the machines and the funding to run them. Math discovery is becoming capital-intensive. The machines that do the work are cheap to rent compared to a particle accelerator, but only a handful of labs can afford them. The idea that resources never mattered for mathematical greatness is no longer true.
 
 This raises two questions for anyone studying or doing math: should you be scared, and is there any point in studying math at all now? I am neither a professional mathematician nor a currently enrolled student, so I cannot offer the empathy working mathematicians deserve. But as a hobbyist with formal training, I have an opinion on both.
 
@@ -28,9 +28,9 @@ The actual cycle of mathematics past the undergraduate level is simple to state 
 
 Those are not math-specific skills. They are general-purpose problem-solving skills.
 
-Here is the distinction that resolves the anxiety. What the models have commoditized is the product of math: the finished theorem, the solved problem, the result that used to take a life. That output is now cheap; it costs compute. What they have not commoditized is the capacity that a math education builds, the ability to learn something hard fast, to hold an abstract structure in your head, to push past the edge of what you know.
+Here is the distinction that resolves the anxiety. What the models have commoditized is the product of math: the finished theorem. That output is now cheap; it costs compute. What they have not commoditized is the capacity that a math education builds: the ability to learn something hard fast and hold an abstract structure in your head.
 
-So if you are a math student worrying about jobs, rest assured: your skills are valuable, and they transfer far beyond mathematics. And if you still want to attack unsolved problems, the nature of the work has changed, and I encourage you to adapt to it.
+So if you are a math student worrying about jobs, the skills this field builds do not go out of date just because the work changes. They transfer well beyond mathematics. And if you still want to attack unsolved problems, the problems are still there. You will just reach them through the tools now. The romantic age is over. The math is not.
 
 ## Further reading
 
